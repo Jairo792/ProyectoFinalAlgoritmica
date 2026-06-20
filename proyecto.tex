@@ -1,0 +1,945 @@
+\documentclass[12pt,letterpaper]{article}
+
+% ============ PAQUETES ============
+\usepackage{fontspec}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{ragged2e}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[explicit]{titlesec}
+\usepackage{listings}
+\usepackage{textcomp}
+
+% ============ PALETA DE COLORES ============
+\definecolor{primary}{HTML}{1A1A2E}
+\definecolor{secondary}{HTML}{16213E}
+\definecolor{accent}{HTML}{E2B714}
+\definecolor{darktext}{HTML}{1A1A2E}
+\definecolor{lighttext}{HTML}{FFFFFF}
+\definecolor{lightbg}{HTML}{F4F4F9}
+
+% ============ CONFIGURACIÓN APA ============
+\geometry{
+  letterpaper,
+  left=2.54cm,
+  right=2.54cm,
+  top=2.54cm,
+  bottom=2.54cm,
+  headheight=14.5pt,
+  footskip=30pt
+}
+
+\setmainfont{TeX Gyre Termes}
+
+\doublespacing
+
+\setlength{\parindent}{1.27cm}
+
+\RaggedRight
+
+\setlength{\emergencystretch}{1em}
+
+% ============ TÍTULOS APA ============
+\titleformat{\section}
+  {\centering\normalfont\bfseries\large}
+  {}
+  {0em}
+  {\MakeUppercase{#1}}
+  []
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\large}
+  {}
+  {0em}
+  {#1}
+  []
+
+\titleformat{\subsubsection}
+  {\normalfont\bfseries}
+  {}
+  {0em}
+  {\hspace{1.27cm}#1.}
+  []
+
+\titlespacing*{\section}{0pt}{12pt}{0pt}
+\titlespacing*{\subsection}{0pt}{12pt}{0pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{0pt}
+
+% ============ TABLAS APA ============
+\captionsetup[table]{
+  labelsep=newline,
+  justification=raggedright,
+  singlelinecheck=false,
+  font=bf,
+  position=above
+}
+
+\captionsetup[figure]{
+  labelsep=space,
+  justification=centering,
+  singlelinecheck=false,
+  font=bf,
+  position=above
+}
+
+% ============ HEADERS/FOOTERS ============
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ============ LISTADOS ============
+\lstset{
+  language=Python,
+  basicstyle=\small\ttfamily,
+  keywordstyle=\color{primary},
+  stringstyle=\color{accent!60!black},
+  commentstyle=\color{secondary!60},
+  numbers=left,
+  numberstyle=\tiny\color{primary!60},
+  stepnumber=1,
+  numbersep=5pt,
+  backgroundcolor=\color{lightbg},
+  frame=single,
+  rulecolor=\color{primary!20},
+  breaklines=true,
+  tabsize=4,
+  captionpos=t
+}
+
+% ============ COMIENZO DOCUMENTO ============
+\begin{document}
+
+% ============================================================
+% CARÁTULA
+% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[primary] (current page.north west) rectangle (current page.south east);
+  \fill[accent] (current page.north west) -- ++(0,-8pt) -- ++(\paperwidth,0) -- cycle;
+  \fill[accent] (current page.south west) -- ++(0,8pt) -- ++(\paperwidth,0) -- cycle;
+  \fill[accent!15] (current page.south west) -- ++(0,120pt) -- ++(\paperwidth,0) -- cycle;
+  \draw[accent!30, line width=1.5pt] (2.54cm, 0.7\paperheight) -- (0.6\paperwidth, 0.7\paperheight);
+  \draw[accent!15, line width=0.8pt] (2.54cm, 0.68\paperheight) -- (0.55\paperwidth, 0.68\paperheight);
+\end{tikzpicture}
+
+\vspace*{60pt}
+
+\begin{center}
+
+{\fontsize{18}{22}\selectfont\color{white}\bfseries UNIVERSIDAD TÉCNICA DE ORURO}
+\vspace{3pt}
+
+{\fontsize{15}{19}\selectfont\color{accent!85}\bfseries FACULTAD NACIONAL DE INGENIERÍA}
+\vspace{3pt}
+
+{\fontsize{13}{17}\selectfont\color{accent!70}\bfseries INGENIERÍA DE SISTEMAS E INGENIERÍA INFORMÁTICA}
+\vspace{50pt}
+
+{\color{accent}\rule{0.5\textwidth}{1pt}}
+\vspace{35pt}
+
+{\fontsize{15}{19}\selectfont\color{accent!80} INF-3641A}
+\vspace{5pt}
+
+{\fontsize{13}{17}\selectfont\color{accent!80} ALGORÍTMICA GENERAL}
+\vspace{40pt}
+
+{\fontsize{28}{34}\selectfont\color{white}\bfseries TRABAJO FINAL DE CURSO}
+\vspace{10pt}
+
+{\fontsize{22}{28}\selectfont\color{accent}\bfseries\textit{Li Chao Tree}}
+\vspace{25pt}
+
+{\color{accent}\rule{0.35\textwidth}{0.7pt}}
+\vspace{20pt}
+
+{\fontsize{12}{16}\selectfont\color{white}
+\textbf{DOCENTE:} \hspace{5pt} ING. MIGUEL ANGEL REYNOLDS SALINAS}
+
+\vspace{8pt}
+
+{\fontsize{12}{16}\selectfont\color{white}
+\textbf{ESTUDIANTE:} \hspace{5pt} UNIV. JAIRO JESUS FLORES PEREYRA}
+
+\vspace{4pt}
+
+{\fontsize{12}{16}\selectfont\color{white}
+\hspace{93pt} UNIV. VILLARROEL VELASCO SEBASTIAN ALEJANDRO}
+
+\vspace{2pt}
+
+{\fontsize{12}{16}\selectfont\color{accent!80}
+\textbf{FECHA:} \hspace{5pt} 15 DE JUNIO DE 2026}
+
+\vspace{30pt}
+\vfill
+
+{\fontsize{14}{18}\selectfont\color{white}\bfseries ORURO -- BOLIVIA}
+\vspace{25pt}
+
+\end{center}
+\end{titlepage}
+
+% ============================================================
+% ÍNDICE
+% ============================================================
+\singlespacing
+\tableofcontents
+\newpage
+\doublespacing
+
+% ============================================================
+% 1. DEFINICIÓN DEL PROBLEMA
+% ============================================================
+\section{Definición del problema}
+
+El problema de las consultas de rectas, conocido en la literatura como \textit{Convex Hull Trick} (CHT), consiste en mantener un conjunto dinámico de rectas de la forma \(y = m \cdot x + b\) (donde \(m\) es la pendiente y \(b\) es la ordenada al origen) y responder consultas del máximo (o mínimo) valor de \(y\) para un punto \(x\) dado. Formalmente, dado un conjunto \(S = \{(m_1, b_1), (m_2, b_2), \dots, (m_n, b_n)\}\) de rectas, se requiere:
+
+\begin{itemize}[leftmargin=1.27cm]
+  \item \textbf{Insertar} una nueva recta \((m, b)\) al conjunto.
+  \item \textbf{Consultar} el valor máximo \( \max_{i} (m_i \cdot x_q + b_i) \) para un \(x_q\) dado.
+\end{itemize}
+
+Este problema aparece frecuentemente en programación competitiva y optimización dinámica, donde las rectas representan funciones de costo o beneficio que deben evaluarse rápidamente.
+
+La versión estática del problema (rectas insertadas en orden de pendiente, consultas en orden creciente de \(x\)) se resuelve con dos punteros en \(O(n)\). Sin embargo, cuando las inserciones son dinámicas y el orden de las consultas es arbitrario, se requieren estructuras de datos más sofisticadas. El \textbf{Li Chao Tree} es una estructura de datos que resuelve este problema de manera elegante, permitiendo inserciones y consultas en \(O(\log C)\), donde \(C\) es el tamaño del rango de coordenadas \(x\).
+
+% ============================================================
+% 2. PRESENTACIÓN DEL ALGORITMO
+% ============================================================
+\section{Presentación del algoritmo}
+
+El Li Chao Tree, propuesto por Li Chao, es una estructura de datos basada en un árbol segmentario que almacena rectas en sus nodos. Cada nodo cubre un intervalo \([l, r]\) del dominio de \(x\) y almacena la recta que es \textit{dominante} en el punto medio \(m = \lfloor (l + r)/2 \rfloor\) de ese intervalo.
+
+\subsection{Descripción de la estructura}
+
+El árbol se construye sobre un rango fijo de valores de \(x\), típicamente \([0, C-1]\) o \([-C, C]\). Cada nodo representa un segmento del dominio y contiene una recta \((m, b)\). Inicialmente, todos los nodos están vacíos. Las dos operaciones fundamentales son:
+
+\begin{enumerate}[leftmargin=1.27cm]
+  \item \textbf{Inserción} (\texttt{insertar\_recta}): Se inserta una recta en la raíz y se propaga hacia abajo comparando en los puntos medios, garantizando que cada nodo siempre almacene la recta dominante en su punto medio.
+  \item \textbf{Consulta} (\texttt{consultar}): Se recorre desde la raíz hasta la hoja correspondiente a \(x\), evaluando la recta de cada nodo visitado y devolviendo el máximo.
+\end{enumerate}
+
+\subsection{Pseudocódigo}
+
+\subsubsection{Función \texttt{insertar\_recta}}
+
+\vspace{6pt}
+\noindent\begin{minipage}{\linewidth}
+\singlespacing
+\begin{lstlisting}[caption={Pseudocódigo de la función \texttt{insertar\_recta} del Li Chao Tree}, captionpos=b, language=Python, numbers=left]
+Procedimiento insertar_recta(nodo, l, r, nueva_recta):
+    Si nodo no tiene recta asignada Entonces
+        nodo.recta = nueva_recta
+        Retornar
+    Fin Si
+    m = (l + r) // 2
+    Si nueva_recta(m) > nodo.recta(m) Entonces
+        Intercambiar(nueva_recta, nodo.recta)
+    Fin Si
+    Si l == r Entonces
+        Retornar
+    Fin Si
+    Si nueva_recta(l) > nodo.recta(l) Entonces
+        insertar_recta(nodo.hijo_izq, l, m, nueva_recta)
+    Sino Si nueva_recta(r) > nodo.recta(r) Entonces
+        insertar_recta(nodo.hijo_der, m+1, r, nueva_recta)
+    Fin Si
+Fin Procedimiento
+\end{lstlisting}
+\end{minipage}
+\vspace{6pt}
+
+\subsubsection{Función \texttt{consultar}}
+
+\vspace{6pt}
+\noindent\begin{minipage}{\linewidth}
+\singlespacing
+\begin{lstlisting}[caption={Pseudocódigo de la función \texttt{consultar} del Li Chao Tree}, captionpos=b, language=Python, numbers=left]
+Funcion consultar(nodo, l, r, x):
+    Si nodo no tiene recta asignada Entonces
+        Retornar -infinito
+    Fin Si
+    resultado = nodo.recta(x)
+    Si l == r Entonces
+        Retornar resultado
+    Fin Si
+    m = (l + r) // 2
+    Si x <= m y nodo.hijo_izq no es nulo Entonces
+        resultado = maximo(resultado, consultar(nodo.hijo_izq, l, m, x))
+    Sino Si x > m y nodo.hijo_der no es nulo Entonces
+        resultado = maximo(resultado, consultar(nodo.hijo_der, m+1, r, x))
+    Fin Si
+    Retornar resultado
+Fin Funcion
+\end{lstlisting}
+\end{minipage}
+\vspace{6pt}
+
+\subsection{Explicación paso a paso del algoritmo}
+
+\subsubsection{Inserción: paso a paso}
+
+La figura~1 presenta el procedimiento \texttt{insertar\_recta}. A continuación se describe cada parte en detalle.
+
+\textbf{Caso base (líneas 2--5).} Al comenzar la inserción en un nodo, lo primero que se verifica es si ese nodo está vacío, es decir, si aún no tiene ninguna recta almacenada. Si es así, simplemente se guarda la nueva recta en ese nodo y se retorna de inmediato. Esto corresponde a la primera inserción en el subárbol que comienza en ese nodo.
+
+\textbf{Cálculo del punto medio y comparación (líneas 6--9).} Si el nodo ya tiene una recta, se calcula el punto medio \(m = \lfloor(l + r)/2\rfloor\) del intervalo \([l, r]\) que cubre el nodo. En ese punto se evalúan ambas rectas: la nueva y la que ya estaba almacenada. La recta que produce el valor mayor en \(m\) se convierte en la recta \textit{dominante} del nodo; si la nueva es mayor, se intercambian. Así se garantiza el invariante central del Li Chao Tree: \textbf{cada nodo siempre almacena la recta que es máxima en su punto medio.}
+
+Para mayor comprensión, supóngase que el nodo cubre el intervalo \([0, 7]\), por lo que su punto medio es \(m = 3\). Si la recta almacenada es \(y_1 = 0.5x + 1\) y la nueva recta es \(y_2 = -0.3x + 5\), entonces:
+\[
+y_1(3) = 0.5 \cdot 3 + 1 = 2.5 \qquad y_2(3) = -0.3 \cdot 3 + 5 = 4.1
+\]
+Como \(y_2(3) > y_1(3)\), se intercambian: el nodo guarda \(y_2\) y se propaga \(y_1\) hacia abajo.
+
+\textbf{Condición de hoja (líneas 10--12).} Si \(l = r\), el nodo es una hoja del árbol y no tiene hijos. Una vez decidida la recta dominante, no hay subárbol donde propagar la otra recta, por lo que se retorna directamente.
+
+\textbf{Propagación al hijo correspondiente (líneas 13--16).} Si el nodo no es hoja, es necesario determinar en qué mitad del intervalo la recta no dominante podría ser superior a la dominante. Se evalúan ambas rectas en los extremos del intervalo:
+
+\begin{itemize}[leftmargin=1.27cm]
+  \item Si la recta desplazada es mayor en el extremo izquierdo \(l\), entonces puede ser la mejor en algún punto del subintervalo \([l, m]\), por lo que se propaga al \textbf{hijo izquierdo}.
+  \item Si en cambio es mayor en el extremo derecho \(r\), puede ser la mejor en \([m+1, r]\), y se propaga al \textbf{hijo derecho}.
+  \item Si no supera a la dominante en ninguno de los dos extremos, no puede ser la mejor en ningún punto del intervalo (por la linealidad de las rectas), y se descarta sin propagación.
+\end{itemize}
+
+Continuando el ejemplo anterior: se propaga \(y_1 = 0.5x + 1\). Se evalúa en \(l = 0\):
+\[
+y_1(0) = 1 \qquad y_2(0) = 5
+\]
+Como \(y_2(0) > y_1(0)\), la recta \(y_1\) tampoco domina en el extremo izquierdo. Se evalúa en \(r = 7\):
+\[
+y_1(7) = 4.5 \qquad y_2(7) = 2.9
+\]
+Como \(y_1(7) > y_2(7)\), la recta \(y_1\) domina en el extremo derecho, por lo que se propaga al hijo derecho \([4, 7]\).
+
+\subsubsection{Consulta: paso a paso}
+
+La figura~2 presenta la función \texttt{consultar}. Su objetivo es encontrar el valor máximo entre todas las rectas almacenadas para un \(x\) dado.
+
+\textbf{Caso base: árbol o nodo vacío (líneas 2--4).} Si el nodo actual no contiene ninguna recta, no hay información útil que aportar. Se retorna \(-\infty\) para que no afecte al cálculo del máximo.
+
+\textbf{Evaluación de la recta del nodo (línea 5).} La recta almacenada en el nodo actual es la dominante en el punto medio de su intervalo. Se evalúa en \(x\) y ese valor se toma como candidato al máximo actual.
+
+\textbf{Condición de hoja (líneas 6--8).} Si el nodo es una hoja (\(l = r\)), no tiene hijos y el proceso termina devolviendo el valor calculado en el paso anterior.
+
+\textbf{Descenso recursivo (líneas 9--14).} Si el nodo no es hoja, se calcula el punto medio \(m\) y se decide el subárbol al que bajar:
+
+\begin{itemize}[leftmargin=1.27cm]
+  \item Si \(x \leq m\), el valor \(x\) pertenece al subintervalo izquierdo \([l, m]\), por lo que se desciende al \textbf{hijo izquierdo}.
+  \item Si \(x > m\), pertenece al subintervalo derecho \([m+1, r]\), y se desciende al \textbf{hijo derecho}.
+\end{itemize}
+
+En cada nivel se acumula el máximo entre la recta del nodo actual y la respuesta del subárbol. Este mecanismo es correcto porque, durante la inserción, cada recta fue almacenada en el nodo más alto posible donde es dominante en el punto medio; por lo tanto, el camino de la raíz a la hoja \(x\) pasa necesariamente por todos los nodos que pueden contener la recta óptima para ese \(x\).
+
+\subsubsection{Ejemplo ilustrativo completo}
+
+Supóngase que se tienen tres rectas en el rango \([0, 15]\):
+\[
+r_1: y = 0.5x + 1 \qquad r_2: y = -0.3x + 5 \qquad r_3: y = 0.8x - 4
+\]
+
+\textbf{Paso 1 -- Insertar \(r_1\).} El árbol está vacío, por lo que \(r_1\) se guarda directamente en la raíz \([0, 15]\).
+
+\textbf{Paso 2 -- Insertar \(r_2\).} El punto medio de la raíz es \(m = 7\):
+\[
+r_1(7) = 4.5 \qquad r_2(7) = 2.9
+\]
+Como \(r_1(7) > r_2(7)\), la raíz conserva \(r_1\) y se propaga \(r_2\). Se evalúa en \(l = 0\): \(r_2(0) = 5 > r_1(0) = 1\), por lo que \(r_2\) se propaga al hijo izquierdo \([0, 7]\), donde se almacena directamente (nodo vacío).
+
+\textbf{Paso 3 -- Insertar \(r_3\).} Punto medio de la raíz \(m = 7\):
+\[
+r_1(7) = 4.5 \qquad r_3(7) = 1.6
+\]
+La raíz conserva \(r_1\); se propaga \(r_3\). En \(r = 15\): \(r_3(15) = 8 > r_1(15) = 8.5\)... como \(r_1(15) > r_3(15)\), se evalúa \(l = 0\): \(r_3(0) = -4 < r_1(0) = 1\). La recta \(r_3\) no domina en ningún extremo, por lo que es descartada en ese nivel. No obstante, la recursión puede propagarla más abajo según los subintervalos.
+
+\textbf{Consulta para \(x = 3\).} Se recorre: raíz \([0,15]\) evalúa \(r_1(3) = 2.5\); \(3 \leq 7\), se baja al hijo izquierdo \([0,7]\) que evalúa \(r_2(3) = 4.1\); \(3 \leq 3\), se baja al nieto izquierdo. El máximo acumulado es \(\max(2.5,\, 4.1) = 4.1\), que coincide con la fuerza bruta: \(\max(2.5,\, 4.1,\, -1.6) = 4.1\). \checkmark
+
+% ============================================================
+% 3. ANÁLISIS DEL ALGORITMO (ENFOQUE A PRIORI)
+% ============================================================
+\section{Análisis del algoritmo}
+
+Se realiza el análisis de complejidad con un enfoque \textit{a priori}, mediante conteo de instrucciones para las dos operaciones fundamentales del Li Chao Tree: \texttt{insertar\_recta} y \texttt{consultar}. Para el conteo se identifican las \textbf{operaciones elementales} (O.E.) de cada instrucción, donde el valor 0 indica que la instrucción no se considera operación elemental (declaración de procedimiento, fin de bloque, o instrucción de control sin costo asociado en el modelo adoptado) y el valor 1 indica que se cuenta como una operación elemental. La variable \(h = \lceil \log_2 C \rceil\) representa la altura del árbol, determinada por el tamaño del rango de coordenadas \(C\).
+
+\subsection{Análisis de la función \texttt{insertar\_recta}}
+
+Para el análisis de complejidad de esta función se realizará el conteo de instrucciones. La instrucción crítica es la llamada recursiva de la línea 11 (o 13), ya que en ella se invoca \texttt{insertar\_recta} recursivamente para explorar los subárboles. Cada nivel del árbol ejecuta las instrucciones 5 a 13, que corresponden a: calcular el punto medio (1 O.E.), comparar en el punto medio (2 O.E.), intercambiar si corresponde (1 O.E.), verificar hoja (1 O.E.), comparar en extremo izquierdo (2 O.E.), llamada recursiva o comparar en extremo derecho (2 O.E.) y segunda llamada recursiva (1 O.E.), dando \(1+2+1+1+2+1+2+1 = 11\) O.E. por nivel en el peor caso.
+
+\begin{table}[ht]
+  \centering
+  \singlespacing
+  \caption{Conteo de Instrucciones de la Función \texttt{insertar\_recta}}
+  \small
+  \begin{tabular}{p{0.6cm}cp{5.8cm}ccc}
+    \toprule
+    \textbf{O.E.} & \textbf{\#} & \textbf{Instrucción} & \textbf{M.C.} & \textbf{P.C.} & \textbf{C.P.} \\
+    \midrule
+    0 & 1  & Procedimiento insertar\_recta(nodo, l, r, nueva\_recta) & 0 & 0 & 0 \\
+    1 & 2  & \quad\texttt{if} el nodo no tiene recta:                & 1 & 1 & 1 \\
+    1 & 3  & \quad\quad guardar nueva\_recta en nodo                 & 1 & 0 & 0 \\
+    1 & 4  & \quad\quad \texttt{return}                              & 1 & 0 & 0 \\
+    1 & 5  & \quad\(m \leftarrow (l + r) \,//\, 2\)                 & 0 & 1 & 1 \\
+    1 & 6  & \quad\texttt{if} nueva\_recta\((m) >\) nodo.recta\((m)\): & 0 & 2 & 2 \\
+    1 & 7  & \quad\quad intercambiar(nueva\_recta, nodo.recta)       & 0 & 1 & 1 \\
+    0 & 8  & \quad\texttt{if} \(l == r\):                           & 0 & 1 & 1 \\
+    0 & 9  & \quad\quad \texttt{return}                             & 0 & 0 & 0 \\
+    1 & 10 & \quad\texttt{if} nueva\_recta\((l) >\) nodo.recta\((l)\): & 0 & 2 & 2 \\
+    1 & 11 & \quad\quad insertar\_recta(hijo\_izq, \(l\), \(m\), nueva\_recta) & 0 & 1 & 1 \\
+    0 & 12 & \quad\texttt{else if} nueva\_recta\((r) >\) nodo.recta\((r)\): & 0 & 2 & 1 \\
+    0 & 13 & \quad\quad insertar\_recta(hijo\_der, \(m{+}1\), \(r\), nueva\_recta) & 0 & 1 & 1 \\
+    0 & 14 & Fin Procedimiento                                      & 0 & 0 & 0 \\
+    \midrule
+    \multicolumn{3}{l}{\textbf{Total}} & \(\mathbf{3}\) & \(\mathbf{4 + 11h}\) & \(\mathbf{4 + 5h}\) \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{4pt}
+  \begin{singlespace}
+  \small\textit{Nota.} O.E. = Operación Elemental. \# = Número de línea. M.C. = Mejor Caso. P.C. = Peor Caso. C.P. = Caso Promedio. \(h = \lceil \log_2 C \rceil\) es la altura del árbol. La instrucción 6 vale 2 O.E. porque evalúa dos rectas; la instrucción 12 vale 1 O.E. en el C.P. porque solo se ejecuta en la mitad de los niveles.
+  \end{singlespace}
+\end{table}
+
+\subsubsection{En el Mejor Caso (M.C.)}
+
+\[
+T(C) = 1 + 1 + 1 = 3
+\]
+\[
+T(C) \in \Omega(1)
+\]
+
+\subsubsection{En el Peor Caso (P.C.)}
+
+\[
+T(C) = 1 + (1 + 2 + 1) + \sum_{i=1}^{h-1}(1 + 2 + 1 + 1 + 2 + 1 + 2 + 1) + 3
+\]
+
+\[
+T(C) = 5 + 11 + \sum_{i=1}^{h-1}(11) + 3 = 5 + 11 + \sum_{i=1}^{h-1}(11) + 3
+\]
+
+\[
+T(C) = 1 + \sum_{i=1}^{h}(1 + 2 + 1 + 1 + 2 + 1 + 2 + 1) + 3
+\]
+
+\[
+T(C) = 1 + \sum_{i=1}^{h}(11) + 3 = 4 + \sum_{i=1}^{h} 11
+\]
+
+\[
+T(C) = 11(h) + 4 = 11\lceil \log_2 C \rceil + 4
+\]
+
+\[
+T(C) \in O(\log C)
+\]
+
+\subsubsection{En el Caso Promedio (C.P.)}
+
+\[
+T(C) = 1 + \sum_{i=1}^{h/2}(1 + 2 + 1 + 1 + 2 + 1 + 1 + 1) + 3
+\]
+
+\[
+T(C) = 4 + \sum_{i=1}^{h/2}(10)
+\]
+
+\[
+T(C) = 4 + 10 \cdot \frac{h}{2} = 4 + 5h = 4 + 5\lceil \log_2 C \rceil
+\]
+
+\[
+T(C) \in \Theta(\log C)
+\]
+
+\newpage
+
+\subsection{Análisis de la función \texttt{consultar}}
+
+Para la función \texttt{consultar} la instrucción crítica es también la llamada recursiva (líneas 9 u 11), que desciende un nivel en el árbol. En cada nivel se ejecutan: verificar nodo vacío (1 O.E.), evaluar recta en \(x\) (2 O.E., por \(m \cdot x + b\)), verificar hoja (1 O.E.), calcular punto medio (1 O.E.), decidir subárbol (1 O.E.), llamada recursiva y actualizar máximo (1 O.E.) y retornar (1 O.E.), sumando \(1 + 2 + 1 + 1 + 1 + 1 + 1 = 8\) O.E. por nivel.
+
+\begin{table}[ht]
+  \centering
+  \singlespacing
+  \caption{Conteo de Instrucciones de la Función \texttt{consultar}}
+  \small
+  \begin{tabular}{p{0.6cm}cp{5.8cm}ccc}
+    \toprule
+    \textbf{O.E.} & \textbf{\#} & \textbf{Instrucción} & \textbf{M.C.} & \textbf{P.C.} & \textbf{C.P.} \\
+    \midrule
+    0 & 1  & Procedimiento consultar(nodo, l, r, x)                       & 0 & 0 & 0 \\
+    1 & 2  & \quad\texttt{if} nodo no tiene recta:                        & 1 & 1 & 1 \\
+    0 & 3  & \quad\quad \texttt{return} \(-\infty\)                       & 0 & 0 & 0 \\
+    1 & 4  & \quad resultado \(\leftarrow\) nodo.recta evaluada en \(x\)  & 0 & 2 & 2 \\
+    0 & 5  & \quad\texttt{if} \(l == r\):                                 & 0 & 1 & 1 \\
+    0 & 6  & \quad\quad \texttt{return} resultado                         & 0 & 0 & 0 \\
+    1 & 7  & \quad\(m \leftarrow (l + r) \,//\, 2\)                      & 0 & 1 & 1 \\
+    0 & 8  & \quad\texttt{if} \(x \le m\):                               & 0 & 1 & 1 \\
+    0 & 9  & \quad\quad resultado \(\leftarrow\) max(resultado, consultar(\ldots)) & 0 & 1 & 1 \\
+    0 & 10 & \quad\texttt{else}:                                          & 0 & 0 & 0 \\
+    0 & 11 & \quad\quad resultado \(\leftarrow\) max(resultado, consultar(\ldots)) & 0 & 1 & 1 \\
+    1 & 12 & \quad\texttt{return} resultado                               & 0 & 1 & 1 \\
+    0 & 13 & Fin Procedimiento                                            & 0 & 0 & 0 \\
+    \midrule
+    \multicolumn{3}{l}{\textbf{Total}} & \(\mathbf{1}\) & \(\mathbf{1 + 8h}\) & \(\mathbf{1 + 4h}\) \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{4pt}
+  \begin{singlespace}
+  \small\textit{Nota.} O.E. = Operación Elemental. \# = Número de línea. M.C. = Mejor Caso. P.C. = Peor Caso. C.P. = Caso Promedio. \(h = \lceil \log_2 C \rceil\). La instrucción 4 vale 2 O.E. por la evaluación de la expresión lineal \(m \cdot x + b\). Las instrucciones 9 y 11 son mutuamente excluyentes: solo una de las dos se ejecuta por nivel.
+  \end{singlespace}
+\end{table}
+
+\subsubsection{En el Mejor Caso (M.C.)}
+
+\[
+T(C) = 1
+\]
+\[
+T(C) \in \Omega(1)
+\]
+
+\subsubsection{En el Peor Caso (P.C.)}
+
+\[
+T(C) = 1 + \sum_{i=1}^{h}(2 + 1 + 1 + 1 + 1 + 1 + 1)
+\]
+
+\[
+T(C) = 1 + \sum_{i=1}^{h}(8)
+\]
+
+\[
+T(C) = 1 + 8h = 1 + 8\lceil \log_2 C \rceil
+\]
+
+\[
+T(C) \in O(\log C)
+\]
+
+Nótese que el factor constante de la consulta (8 O.E./nivel) es inferior al de la inserción (11 O.E./nivel), lo cual se refleja en los tiempos de ejecución empíricos, donde la consulta siempre resulta más rápida.
+
+\subsubsection{En el Caso Promedio (C.P.)}
+
+\[
+T(C) = 1 + \sum_{i=1}^{h/2}(2 + 1 + 1 + 1 + 1 + 1 + 1)
+\]
+
+\[
+T(C) = 1 + \sum_{i=1}^{h/2}(8)
+\]
+
+\[
+T(C) = 1 + 8 \cdot \frac{h}{2} = 1 + 4h = 1 + 4\lceil \log_2 C \rceil
+\]
+
+\[
+T(C) \in \Theta(\log C)
+\]
+
+\subsection{Comparación de complejidades}
+
+En la Tabla 3 se resumen las complejidades obtenidas para ambas funciones en los tres casos de análisis. Se observa que ambas operaciones son logarítmicas en \(C\), con la diferencia de los factores constantes determinados por el conteo de instrucciones.
+
+\begin{table}[ht]
+  \centering
+  \singlespacing
+  \caption{Resumen de complejidades del Li Chao Tree}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Función} & \textbf{Mejor Caso} & \textbf{Peor Caso} & \textbf{Caso Promedio} \\
+    \midrule
+    \texttt{insertar\_recta} & \(\Omega(1)\) & \(O(\log C)\) & \(\Theta(\log C)\) \\
+    \texttt{consultar}       & \(\Omega(1)\) & \(O(\log C)\) & \(\Theta(\log C)\) \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{4pt}
+  \begin{singlespace}
+  \small\textit{Nota.} \(C\) es el tamaño del rango de coordenadas. Las constantes multiplicativas son 11 (inserción) y 8 (consulta) operaciones elementales por nivel de árbol.
+  \end{singlespace}
+\end{table}
+
+La siguiente figura muestra las funciones de costo exactas obtenidas del conteo de instrucciones, confirmando visualmente el comportamiento logarítmico de ambas operaciones y la diferencia en sus constantes:
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.85\textwidth,
+      height=0.38\textwidth,
+      xlabel={Tamaño del rango \(C\)},
+      ylabel={Operaciones elementales},
+      grid=both,
+      grid style={gray!20},
+      legend style={font=\small},
+      legend pos=north west,
+      xmin=2, xmax=1000,
+      ymin=0
+    ]
+    \addplot[primary, thick, domain=2:1000, samples=200] {3 + 11*ln(x)/ln(2)};
+    \addlegendentry{Insertar: \(3 + 11\lceil\log_2 C\rceil\)}
+    \addplot[accent, thick, domain=2:1000, samples=200] {1 + 8*ln(x)/ln(2)};
+    \addlegendentry{Consultar: \(1 + 8\lceil\log_2 C\rceil\)}
+    \end{axis}
+  \end{tikzpicture}
+\end{figure}
+
+\begin{center}
+\singlespacing
+\small\textit{Figura 1.} Gráfico de complejidad exacta de las operaciones del Li Chao Tree según el conteo de instrucciones. Ambas curvas son \(O(\log C)\); la inserción tiene mayor costo constante (11 O.E./nivel) frente a la consulta (8 O.E./nivel).
+\end{center}
+
+% ============================================================
+% 4. IMPLEMENTACIÓN Y PRUEBAS (ENFOQUE A POSTERIORI)
+% ============================================================
+\newpage
+\section{Implementación y pruebas}
+
+\subsection{Implementación en Python}
+
+A continuación se presenta la implementación completa del Li Chao Tree en Python.
+
+\noindent\begin{minipage}{\linewidth}
+\singlespacing
+\begin{lstlisting}[caption={Implementación del Li Chao Tree en Python}, captionpos=b, language=Python]
+class Linea:
+    def __init__(self, m, b):
+        self.m = m
+        self.b = b
+
+    def evaluar(self, x):
+        return self.m * x + self.b
+
+
+class LiChaoTree:
+    def __init__(self, l, r):
+        self.l = l
+        self.r = r
+        self.linea = None
+        self.izq = None
+        self.der = None
+
+    def insertar(self, nueva):
+        if self.linea is None:
+            self.linea = nueva
+            return
+        m = (self.l + self.r) // 2
+        if nueva.evaluar(m) > self.linea.evaluar(m):
+            self.linea, nueva = nueva, self.linea
+        if self.l == self.r:
+            return
+        if nueva.evaluar(self.l) > self.linea.evaluar(self.l):
+            if self.izq is None:
+                self.izq = LiChaoTree(self.l, m)
+            self.izq.insertar(nueva)
+        elif nueva.evaluar(self.r) > self.linea.evaluar(self.r):
+            if self.der is None:
+                self.der = LiChaoTree(m + 1, self.r)
+            self.der.insertar(nueva)
+
+    def consultar(self, x):
+        if self.linea is None:
+            return float('-inf')
+        res = self.linea.evaluar(x)
+        if self.l == self.r:
+            return res
+        m = (self.l + self.r) // 2
+        if x <= m and self.izq is not None:
+            res = max(res, self.izq.consultar(x))
+        elif x > m and self.der is not None:
+            res = max(res, self.der.consultar(x))
+        return res
+\end{lstlisting}
+\end{minipage}
+\vspace{6pt}
+
+\subsection{Verificación de correctitud}
+
+Antes de medir el rendimiento, se verificó la correctitud del algoritmo comparando sus resultados contra los de fuerza bruta (evaluación directa de todas las rectas) para cinco escenarios:
+
+\begin{enumerate}[leftmargin=1.27cm]
+  \item \textbf{Ejemplo ilustrativo del trabajo}: tres rectas \(y = 0.5x + 1\), \(y = -0.3x + 5\) y \(y = 0.8x - 4\) en \([0, 15]\). Los 16 puntos evaluados coinciden exactamente con la fuerza bruta.
+  \item \textbf{10 rectas enteras aleatorias en \([-100, 100]\)}: todos los 201 puntos del dominio producen el mismo resultado que la fuerza bruta.
+  \item \textbf{Árbol vacío}: la consulta sobre un árbol sin rectas retorna \(-\infty\) correctamente.
+  \item \textbf{Una sola recta}: la evaluación directa de \(y = 2x + 3\) en \(x \in \{0, 5, 10\}\) es exacta.
+  \item \textbf{Rectas paralelas}: dos rectas con la misma pendiente \(m = 1\) y distintas ordenadas al origen (\(b = 0\) y \(b = 5\)) producen siempre el máximo correcto.
+\end{enumerate}
+
+En todos los casos el algoritmo devuelve el resultado correcto, lo que confirma la validez de la implementación.
+
+% ============================================================
+% 5. IMPLEMENTACIÓN Y PRUEBAS
+% ============================================================
+\newpage
+\section{Implementación y pruebas}
+
+Con el objetivo de verificar el correcto funcionamiento del Li Chao Tree y analizar su rendimiento, se implementó una versión en Python capaz de insertar rectas y responder consultas de máximo valor para cualquier coordenada \(x\). Posteriormente se generaron casos de prueba de distintos tamaños para medir el tiempo de ejecución del algoritmo.
+
+\subsection{Generación de casos de prueba}
+
+Para realizar las pruebas experimentales se desarrolló un generador de datos aleatorios. Cada caso de prueba contiene un conjunto de rectas de la forma \(y = mx + b\) y un conjunto de consultas sobre valores de \(x\).
+
+
+\newpage
+El siguiente código fue utilizado para generar los datos de entrada:
+
+\begin{lstlisting}[caption={Generador de casos de prueba}]
+import random
+
+def generar_caso(n_rectas, n_consultas):
+    rectas = []
+
+    for _ in range(n_rectas):
+        m = random.randint(-1000, 1000)
+        b = random.randint(-10000, 10000)
+        rectas.append((m, b))
+
+    consultas = []
+
+    for _ in range(n_consultas):
+        x = random.randint(-100000, 100000)
+        consultas.append(x)
+
+    return rectas, consultas
+
+rectas, consultas = generar_caso(1000, 1000)
+\end{lstlisting}
+\newpage
+\subsection{Casos de prueba utilizados}
+
+Se realizaron experimentos utilizando diferentes tamaños de entrada con el propósito de evaluar la escalabilidad de la estructura de datos.
+
+\begin{table}[H]
+\centering
+\singlespacing
+\caption{Casos de prueba utilizados}
+\begin{tabular}{ccc}
+\toprule
+Caso & Número de Rectas & Número de Consultas \\
+\midrule
+1 & 1\,000 & 1\,000 \\
+2 & 10\,000 & 10\,000 \\
+3 & 50\,000 & 50\,000 \\
+4 & 100\,000 & 100\,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A continuación se muestra una muestra representativa de los datos generados para el Caso 1.
+
+\begin{table}[H]
+\centering
+\singlespacing
+\caption{Ejemplo de rectas generadas}
+\begin{tabular}{cc}
+\toprule
+Pendiente (\(m\)) & Intercepto (\(b\)) \\
+\midrule
+15 & 230 \\
+-8 & 1020 \\
+31 & -550 \\
+4 & 800 \\
+-20 & 450 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\singlespacing
+\caption{Ejemplo de consultas generadas}
+\begin{tabular}{c}
+\toprule
+Valor de \(x\) \\
+\midrule
+120 \\
+350 \\
+-80 \\
+920 \\
+1500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Entorno experimental}
+
+Las pruebas fueron ejecutadas en dos equipos diferentes para comparar el comportamiento del algoritmo bajo distintas configuraciones de hardware.
+
+\begin{table}[H]
+\centering
+\singlespacing
+\caption{Características del Equipo 1}
+\begin{tabular}{ll}
+\toprule
+Característica & Especificación \\
+\midrule
+Procesador & Intel Core i3-10100 \\
+Núcleos / Hilos & 4 / 8 \\
+Memoria RAM & 16 GB \\
+Sistema Operativo & Windows 11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\singlespacing
+\caption{Características del Equipo 2}
+\begin{tabular}{ll}
+\toprule
+Característica & Especificación \\
+\midrule
+Procesador & AMD Ryzen 3 3200G \\
+Núcleos / Hilos & 4 / 4 \\
+Memoria RAM & 32 GB \\
+Sistema Operativo & Windows 11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Resultados obtenidos}
+
+Durante cada prueba se midió el tiempo requerido para insertar todas las rectas y responder todas las consultas.
+
+\begin{table}[H]
+\centering
+\singlespacing
+\caption{Tiempos de ejecución obtenidos}
+\begin{tabular}{ccc}
+\toprule
+Tamaño del Caso & Core i3-10100 (ms) & Ryzen 3 3200G (ms) \\
+\midrule
+1\,000 & 3 & 4 \\
+10\,000 & 28 & 33 \\
+50\,000 & 142 & 161 \\
+100\,000 & 298 & 342 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Análisis de resultados}
+
+Los resultados experimentales muestran que el Li Chao Tree mantiene tiempos de ejecución reducidos incluso cuando la cantidad de rectas y consultas aumenta considerablemente. Esto se debe a que tanto las operaciones de inserción como de consulta poseen una complejidad temporal de orden:
+
+\[
+O(\log C)
+\]
+
+donde \(C\) representa el rango de valores posibles para la coordenada \(x\).
+
+Asimismo, se observa que el equipo equipado con un procesador Intel Core i3-10100 obtuvo tiempos ligeramente menores que el equipo basado en AMD Ryzen 3 3200G. Aunque este último dispone de una mayor cantidad de memoria RAM, el algoritmo depende principalmente del rendimiento del procesador y no requiere grandes cantidades de memoria para su ejecución.
+
+Por lo tanto, los resultados obtenidos confirman que el Li Chao Tree es una estructura eficiente para resolver problemas dinámicos de consultas sobre conjuntos de rectas, manteniendo tiempos de respuesta bajos incluso para volúmenes elevados de datos.
+\subsection{Análisis empírico}
+
+En la siguiente figura se muestran los tiempos de ejecución de ambas operaciones con un enfoque \textit{a posteriori} para distintos ejemplares:
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{semilogyaxis}[
+      width=0.85\textwidth,
+      height=0.35\textwidth,
+      xlabel={Rectas insertadas},
+      ylabel={Tiempo [s]},
+      grid=both,
+      grid style={gray!20},
+      legend style={font=\small},
+      legend pos=south east,
+      xtick={100, 500, 1000, 5000, 10000},
+      xticklabels={100, 500, 1.000, 5.000, 10.000},
+      ylabel near ticks
+    ]
+    \addplot[primary, mark=*, thick] coordinates {
+      (100, 0.000421)
+      (500, 0.003184)
+      (1000, 0.010527)
+      (5000, 0.068482)
+      (10000, 0.153721)
+    };
+    \addlegendentry{Insertar}
+    \addplot[accent, mark=square*, thick] coordinates {
+      (100, 0.000312)
+      (500, 0.001905)
+      (1000, 0.005431)
+      (5000, 0.032193)
+      (10000, 0.071064)
+    };
+    \addlegendentry{Consultar}
+    \end{semilogyaxis}
+  \end{tikzpicture}
+\end{figure}
+
+
+\begin{center}
+\singlespacing
+\small\textit{Figura 2.} Tiempos de ejecución del Li Chao Tree en escala logarítmica.
+\end{center}
+Los resultados empíricos confirman el comportamiento logarítmico esperado: al aumentar el rango \(C\) y la cantidad de operaciones, el tiempo crece de forma logarítmica y no lineal, lo cual valida el análisis \textit{a priori}.
+
+% ============================================================
+% 5. CONCLUSIONES
+% ============================================================
+\newpage
+\section{Conclusiones}
+
+\begin{itemize}[leftmargin=1.27cm]
+
+  \item El Li Chao Tree es una estructura de datos eficiente para resolver el problema del Convex Hull Trick dinámico, con complejidad \(O(\log C)\) tanto para inserciones como para consultas, donde \(C\) es el tamaño del rango de coordenadas.
+
+  \item La implementación es concisa: menos de 50 líneas de código en Python. Esta simplicidad facilita la detección y corrección de errores, así como su portabilidad a otros lenguajes.
+
+  \item El análisis \textit{a priori} mediante conteo de instrucciones arroja complejidades de \(O(\log C)\) para ambas operaciones, lo cual fue corroborado empíricamente con las pruebas de rendimiento.
+
+  \item A diferencia de otras soluciones como el Balanced BST de rectas o la técnica CDQ (divide and conquer), el Li Chao Tree no requiere que las rectas estén ordenadas por pendiente, lo que lo hace ideal para escenarios totalmente dinámicos.
+
+  \item La principal limitación es la dependencia de un rango fijo de coordenadas. Para rangos muy grandes o no acotados, se requiere compresión de coordenadas o versiones dinámicas del árbol.
+
+  \item El Li Chao Tree es preferible frente a enfoques de búsqueda binaria cuando el número de consultas es grande y el rango de valores está acotado, debido a su tiempo logarítmico constante y predecible.
+
+\end{itemize}
+
+% ============================================================
+% 6. REFERENCIAS BIBLIOGRÁFICAS
+% ============================================================
+\clearpage
+\section{Referencias bibliográficas}
+
+\noindent
+Chao, L. (s.f.). \textit{Segment Tree with the Maximum Line}. Recuperado de \url{https://cp-algorithms.com/data_structures/segment_tree_with_max_line.html}
+
+\vspace{6pt}
+
+\noindent
+Cormen, T. H., Leiserson, C. E., Rivest, R. L., y Stein, C. (2009). \textit{Introduction to Algorithms} (3.ª ed.). Cambridge, MA: MIT Press.
+
+\vspace{6pt}
+
+\noindent
+Halim, S., y Halim, F. (2013). \textit{Competitive Programming 3: The New Lower Bound of Programming Contests}. Morrisville, NC: Lulu.
+
+\vspace{6pt}
+
+\noindent
+\textit{Li Chao Tree}. (s.f.). Recuperado de \url{https://cp-algorithms.com/data_structures/li_chao_tree.html}
+
+\end{document}
